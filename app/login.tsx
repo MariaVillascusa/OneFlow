@@ -3,18 +3,16 @@ import React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import {
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
   StyleSheet,
   Text,
   TextInput,
-  View,
+  View
 } from 'react-native';
 import { z } from 'zod';
 
-import { supabase } from '../lib/supabase';
 import { useUserStore } from '../store/userStore';
 
 type LoginFormValues = {
@@ -45,31 +43,70 @@ export default function LoginScreen() {
   });
 
   const onSubmit = async (values: LoginFormValues) => {
-    const result = loginSchema.safeParse(values);
-
-    if (!result.success) {
-      result.error.issues.forEach((issue) => {
-        const fieldName = issue.path[0];
-        if (fieldName === 'email' || fieldName === 'password') {
-          setError(fieldName, { message: issue.message });
+    setUser({
+      "id": "3be24ad0-6a6c-465c-af8f-1d4cdf439c47",
+      "aud": "authenticated",
+      "role": "authenticated",
+      "email": "test@mail.com",
+      "email_confirmed_at": "2025-10-04T11:32:17.31692Z",
+      "phone": "",
+      "confirmed_at": "2025-10-04T11:32:17.31692Z",
+      "last_sign_in_at": "2025-10-05T16:51:29.043827888Z",
+      "app_metadata": {
+        "provider": "email",
+        "providers": [
+          "email"
+        ]
+      },
+      "user_metadata": {
+        "email_verified": true
+      },
+      "identities": [
+        {
+          "identity_id": "fcbc0c74-751a-4306-96ec-85fa14dc15bf",
+          "id": "3be24ad0-6a6c-465c-af8f-1d4cdf439c47",
+          "user_id": "3be24ad0-6a6c-465c-af8f-1d4cdf439c47",
+          "identity_data": {
+            "email": "test@mail.com",
+            "email_verified": false,
+            "phone_verified": false,
+            "sub": "3be24ad0-6a6c-465c-af8f-1d4cdf439c47"
+          },
+          "provider": "email",
+          "last_sign_in_at": "2025-10-04T11:32:17.294341Z",
+          "created_at": "2025-10-04T11:32:17.29622Z",
+          "updated_at": "2025-10-04T11:32:17.29622Z"
         }
-      });
-      return;
-    }
+      ],
+      "created_at": "2025-10-04T11:32:17.258472Z",
+      "updated_at": "2025-10-05T16:51:29.046412Z",
+      "is_anonymous": false
+    })
+    // const result = loginSchema.safeParse(values);
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: values.email,
-      password: values.password,
-    });
+    // if (!result.success) {
+    //   result.error.issues.forEach((issue) => {
+    //     const fieldName = issue.path[0];
+    //     if (fieldName === 'email' || fieldName === 'password') {
+    //       setError(fieldName, { message: issue.message });
+    //     }
+    //   });
+    //   return;
+    // }
 
-    if (error) {
-      Alert.alert('Error al iniciar sesión', error.message);
-      return;
-    }
+    // const { data, error } = await supabase.auth.signInWithPassword({
+    //   email: values.email,
+    //   password: values.password,
+    // });
 
-    if (data.user) {
-      setUser(data.user);
-    }
+    // if (error) {
+    //   Alert.alert('Error al iniciar sesión', error.message);
+    //   return;
+    // }
+
+    // if (data.user) {
+    //   setUser(data.user);
+    // }
   };
 
   return (
